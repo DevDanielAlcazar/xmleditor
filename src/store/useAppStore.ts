@@ -4,8 +4,8 @@ import { persist } from 'zustand/middleware';
 type AppState = {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
-  activeModule: 'xml' | 'splitter';
-  setActiveModule: (module: 'xml' | 'splitter') => void;
+  activeModule: 'xml' | 'splitter' | 'filter';
+  setActiveModule: (module: 'xml' | 'splitter' | 'filter') => void;
 };
 
 export const useAppStore = create<AppState>()(

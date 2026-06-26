@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useAppStore } from './store/useAppStore';
 import { useAdminStore } from './store/useAdminStore';
-import { Moon, Sun, Code2, Scissors, Settings2, Lock, X } from 'lucide-react';
+import { Moon, Sun, Code2, Scissors, Settings2, Lock, X, Filter } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import XmlEditorModule from './modules/XmlEditorModule';
 import SplitterModule from './modules/SplitterModule';
+import FilterModule from './modules/FilterModule';
 
 export default function App() {
   const { theme, toggleTheme, activeModule, setActiveModule } = useAppStore();
@@ -71,6 +72,19 @@ export default function App() {
               </div>
             </button>
             <button
+              onClick={() => setActiveModule('filter')}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                activeModule === 'filter'
+                  ? 'bg-white dark:bg-slate-700 shadow-sm text-fuchsia-600 dark:text-fuchsia-400'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Filter className="w-4 h-4" />
+                <span>Filtrador</span>
+              </div>
+            </button>
+            <button
               onClick={() => setActiveModule('splitter')}
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
                 activeModule === 'splitter'
@@ -110,6 +124,17 @@ export default function App() {
               className="flex-1 flex flex-col"
             >
               <XmlEditorModule />
+            </motion.div>
+          ) : activeModule === 'filter' ? (
+            <motion.div
+              key="filter"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="flex-1 flex flex-col"
+            >
+              <FilterModule />
             </motion.div>
           ) : (
             <motion.div
